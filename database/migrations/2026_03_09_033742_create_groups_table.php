@@ -15,6 +15,8 @@ return new class extends Migration
             $table->text('deskripsi')->nullable();
             $table->foreignId('ketua_id')->constrained('users')->onDelete('cascade');
             $table->string('kode_unik')->unique();
+            $table->boolean('is_archived')->default(false);
+            $table->timestamp('archived_at')->nullable();
             $table->timestamps();
         });
     }

@@ -2,11 +2,11 @@
 
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
-// Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
 Route::middleware(['auth'])->group(function () {
@@ -23,13 +23,11 @@ Route::middleware(['auth'])->group(function () {
     // Group Routes
     Route::get('/groups/create', [GroupController::class, 'create'])->name('groups.create');
     Route::post('/groups', [GroupController::class, 'store'])->name('groups.store');
-
-    // Gabung kelompok (di atas {group}!)
     Route::get('/groups/join', [GroupController::class, 'joinForm'])->name('groups.joinForm');
     Route::post('/groups/join', [GroupController::class, 'join'])->name('groups.join');
-
-    // {group} harus paling bawah
     Route::get('/groups/{group}', [GroupController::class, 'show'])->name('groups.show');
+    Route::post('/groups/{group}/archive', [GroupController::class, 'archive'])->name('groups.archive');
+    Route::get('/groups/{group}/archived', [GroupController::class, 'showArchived'])->name('groups.archived.show');
     Route::delete('/groups/{group}', [GroupController::class, 'destroy'])->name('groups.destroy');
 
     // Task Routes
@@ -38,7 +36,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
     Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
-    Route::get('/tasks/{task}/download', [TaskController::class, 'download'])->name('tasks.download');
+    Route::post('/tasks/{task}/acc/{userId}', [TaskController::class, 'acc'])->name('tasks.acc');
+    Route::post('/tasks/{task}/tolak/{userId}', [TaskController::class, 'tolak'])->name('tasks.tolak');
+    Route::get('/tasks/{task}/download/{userId}', [TaskController::class, 'download'])->name('tasks.download');
+
+    // Message Routes
+    Route::get('/groups/{group}/messages', [MessageController::class, 'fetch'])->name('messages.fetch');
+    Route::post('/groups/{group}/messages', [MessageController::class, 'store'])->name('messages.store');
 });
 
 require __DIR__.'/auth.php';
