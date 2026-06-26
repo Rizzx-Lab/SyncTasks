@@ -61,13 +61,33 @@ class GroupController extends Controller
             abort(403);
         }
 
+        // Get unread count BEFORE marking as read (so we know if there are new messages)
+        $memberRecord = $group->members()->where('user_id', auth()->id())->first();
+        $lastRead = $memberRecord->last_read_at ?? '2000-01-01';
+        $unreadCount = $group->messages()
+            ->where('user_id', '!=', auth()->id())
+            ->where('created_at', '>', $lastRead)
+            ->count();
+
+        // Mark all messages as read for this user (after calculating unreads)
+        $group->members()
+            ->where('user_id', auth()->id())
+            ->update(['last_read_at' => now()]);
+
         // Ambil semua anggota beserta data user
         $members = $group->members()->with('user')->get();
 
         // Ambil semua tugas beserta anggota yang ditugaskan
         $tasks = $group->tasks()->with('members.user')->orderBy('created_at', 'desc')->get();
 
-        return view('groups.show', compact('group', 'members', 'tasks', 'myRole'));
+        // Get incomplete tasks for archive/delete confirmation modals
+        $incompleteTasks = $group->tasks()
+            ->with('members.user')
+            ->where('status', '!=', 'selesai')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('groups.show', compact('group', 'members', 'tasks', 'myRole', 'unreadCount', 'incompleteTasks'));
     }
 
     /**
@@ -99,6 +119,11 @@ class GroupController extends Controller
         if (!$myRole) {
             abort(403);
         }
+
+        // Mark messages as read
+        $group->members()
+            ->where('user_id', auth()->id())
+            ->update(['last_read_at' => now()]);
 
         $members = $group->members()->with('user')->get();
         $tasks   = $group->tasks()->with('members.user')->orderBy('created_at', 'desc')->get();
@@ -163,5 +188,31 @@ class GroupController extends Controller
         ]);
 
         return redirect()->route('groups.show', $group)->with('success', 'Berhasil bergabung!');
+    }
+
+    /**
+     * Get unread message counts for all user's groups.
+     * Returns JSON for polling.
+     */
+    public function unreadCounts()
+    {
+        $memberId = auth()->id();
+
+        $counts = auth()->user()->groupMembers()
+            ->with(['group' => function($q) {
+                $q->where('is_archived', false);
+            }, 'group.messages'])
+            ->whereHas('group', fn($q) => $q->where('is_archived', false))
+            ->get()
+            ->mapWithKeys(function($member) use ($memberId) {
+                $group = $member->group;
+                $unreadCount = $group->messages
+                    ->where('user_id', '!=', $memberId)
+                    ->filter(fn($msg) => !$member->last_read_at || $msg->created_at->gt($member->last_read_at))
+                    ->count();
+                return [$group->id => $unreadCount];
+            });
+
+        return response()->json($counts->toArray());
     }
 }

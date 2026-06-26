@@ -6,18 +6,18 @@
     </x-slot>
 
     <div class="py-8 max-w-2xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white rounded-xl shadow p-6 border border-gray-100">
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
 
             @if($myRole === 'ketua')
                 <h3 class="text-lg font-bold text-gray-800 mb-1">Edit Tugas</h3>
-                <p class="text-sm text-gray-400 mb-6">Ubah detail tugas atau reassign ke anggota lain.</p>
+                <p class="text-sm text-gray-500 mb-6">Ubah detail tugas atau reassign ke anggota lain.</p>
             @else
                 <h3 class="text-lg font-bold text-gray-800 mb-1">Upload Tugas</h3>
-                <p class="text-sm text-gray-400 mb-6">Upload file hasil tugasmu dan tambahkan catatan.</p>
+                <p class="text-sm text-gray-500 mb-6">Upload file hasil tugasmu dan tambahkan catatan.</p>
 
                 {{-- Info Tugas untuk Anggota --}}
                 <div class="bg-gray-50 rounded-lg p-4 mb-6">
-                    <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Detail Tugas</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Detail Tugas</p>
                     <p class="font-bold text-gray-800">{{ $task->judul }}</p>
                     @if($task->deskripsi)
                         <p class="text-sm text-gray-500 mt-1">{{ $task->deskripsi }}</p>
@@ -27,10 +27,10 @@
                     </p>
                     <div class="mt-2">
                         @php $st = $myTaskMember?->status ?? 'belum'; @endphp
-                        <span class="text-xs px-2 py-1 rounded-full font-semibold
-                            {{ $st === 'selesai' ? 'bg-green-100 text-green-700' :
+                        <span class="text-xs px-3 py-1 rounded-full font-semibold
+                            {{ $st === 'selesai' ? 'bg-emerald-100 text-emerald-700' :
                                ($st === 'menunggu' ? 'bg-blue-100 text-blue-700' :
-                               ($st === 'proses' ? 'bg-yellow-100 text-yellow-700' :
+                               ($st === 'proses' ? 'bg-amber-100 text-amber-700' :
                                'bg-red-100 text-red-700')) }}">
                             {{ $st === 'selesai' ? 'Selesai' :
                                ($st === 'menunggu' ? 'Menunggu ACC' :
@@ -43,14 +43,13 @@
                 @if($myTaskMember?->status === 'menunggu')
                     <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
                         <p class="text-xs text-blue-700 font-semibold">Tugasmu sedang menunggu ACC dari ketua.</p>
-                        <p class="text-xs text-blue-500 mt-0.5">Kamu masih bisa upload ulang file jika perlu revisi.</p>
                     </div>
                 @endif
 
                 {{-- Info kalau sudah selesai --}}
                 @if($myTaskMember?->status === 'selesai')
-                    <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
-                        <p class="text-xs text-green-700 font-semibold">Tugasmu sudah di-ACC oleh ketua.</p>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-4">
+                        <p class="text-xs text-emerald-700 font-semibold">Tugasmu sudah di-ACC oleh ketua.</p>
                     </div>
                 @endif
             @endif
@@ -63,7 +62,7 @@
                     <div class="mb-4">
                         <label class="block text-sm font-semibold text-gray-700 mb-1">Judul Tugas</label>
                         <input type="text" name="judul" value="{{ old('judul', $task->judul) }}"
-                            class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            class="block w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                         @error('judul')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -72,7 +71,7 @@
                     <div class="mb-4">
                         <label class="block text-sm font-semibold text-gray-700 mb-1">Deskripsi <span class="text-gray-400 font-normal">(opsional)</span></label>
                         <textarea name="deskripsi" rows="3"
-                            class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">{{ old('deskripsi', $task->deskripsi) }}</textarea>
+                            class="block w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">{{ old('deskripsi', $task->deskripsi) }}</textarea>
                     </div>
 
                     <div class="mb-4">
@@ -92,10 +91,10 @@
                         @enderror
                     </div>
 
-                    <div class="mb-4">
+                    <div class="mb-6">
                         <label class="block text-sm font-semibold text-gray-700 mb-1">Deadline</label>
                         <input type="date" name="deadline" value="{{ old('deadline', $task->deadline) }}"
-                            class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            class="block w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                         @error('deadline')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -106,8 +105,8 @@
                     <div class="mb-4">
                         <label class="block text-sm font-semibold text-gray-700 mb-1">Catatan <span class="text-gray-400 font-normal">(opsional)</span></label>
                         <textarea name="catatan" rows="3"
-                            class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm"
-                            placeholder="Tambahkan catatan untuk tugasmu...">{{ old('catatan', $myTaskMember?->catatan) }}</textarea>
+                            class="block w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                            placeholder="Tambahkan catatan...">{{ old('catatan', $myTaskMember?->catatan) }}</textarea>
                     </div>
 
                     {{-- Upload File --}}
@@ -115,22 +114,21 @@
                         <label class="block text-sm font-semibold text-gray-700 mb-1">Upload File Tugas</label>
 
                         @if($myTaskMember?->file_path)
-                            <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-3 flex justify-between items-center">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3 flex justify-between items-center">
                                 <div>
-                                    <p class="text-xs text-green-600 font-semibold">File sudah diupload</p>
+                                    <p class="text-xs text-emerald-600 font-semibold">File sudah diupload</p>
                                     <p class="text-xs text-gray-500 mt-0.5">{{ $myTaskMember->file_name }}</p>
-                                    <p class="text-xs text-gray-400">{{ \Carbon\Carbon::parse($myTaskMember->uploaded_at)->format('d M Y, H:i') }}</p>
                                 </div>
                                 <a href="{{ route('tasks.download', [$task, auth()->id()]) }}"
-                                    class="text-xs bg-green-600 text-white px-3 py-1.5 rounded-lg hover:bg-green-700 transition">
+                                    class="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-lg hover:bg-emerald-700 transition-colors">
                                     Download
                                 </a>
                             </div>
-                            <p class="text-xs text-gray-400 mb-2">Upload file baru untuk mengganti file lama.</p>
+                            <p class="text-xs text-gray-500 mb-2">Upload file baru untuk mengganti.</p>
                         @endif
 
                         <input type="file" name="file"
-                            class="block w-full text-sm text-gray-500 border border-gray-300 rounded-lg p-2
+                            class="block w-full text-sm text-gray-500 border border-gray-300 rounded-lg px-3 py-2
                             file:mr-3 file:py-1.5 file:px-4 file:rounded-lg file:border-0
                             file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700
                             hover:file:bg-indigo-100">
@@ -143,11 +141,11 @@
 
                 <div class="flex gap-3 border-t pt-5">
                     <button type="submit"
-                        class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg shadow transition duration-200">
+                        class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                         {{ $myRole === 'ketua' ? 'Simpan Perubahan' : 'Upload Tugas' }}
                     </button>
                     <a href="{{ route('groups.show', $group) }}"
-                        class="flex-1 text-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-lg transition duration-200">
+                        class="flex-1 text-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl transition-colors duration-200">
                         Batal
                     </a>
                 </div>

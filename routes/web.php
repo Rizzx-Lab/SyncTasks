@@ -20,6 +20,9 @@ Route::middleware(['auth'])->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
+    // Unread counts API
+    Route::get('/dashboard/unread-counts', [GroupController::class, 'unreadCounts'])->name('dashboard.unread-counts');
+
     // Group Routes
     Route::get('/groups/create', [GroupController::class, 'create'])->name('groups.create');
     Route::post('/groups', [GroupController::class, 'store'])->name('groups.store');

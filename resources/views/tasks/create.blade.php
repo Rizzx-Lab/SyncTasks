@@ -6,9 +6,9 @@
     </x-slot>
 
     <div class="py-8 max-w-2xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white rounded-xl shadow p-6 border border-gray-100">
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
             <h3 class="text-lg font-bold text-gray-800 mb-1">Buat Tugas Baru</h3>
-            <p class="text-sm text-gray-400 mb-6">Isi detail tugas dan pilih anggota yang bertanggung jawab.</p>
+            <p class="text-sm text-gray-500 mb-6">Isi detail tugas dan pilih anggota yang bertanggung jawab.</p>
 
             <form method="POST" action="{{ route('tasks.store', $group) }}">
                 @csrf
@@ -17,7 +17,7 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Judul Tugas</label>
                     <input type="text" name="judul" value="{{ old('judul') }}"
                         placeholder="Contoh: Buat Presentasi PPT"
-                        class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                        class="block w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                     @error('judul')
                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -27,13 +27,13 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Deskripsi <span class="text-gray-400 font-normal">(opsional)</span></label>
                     <textarea name="deskripsi" rows="3"
                         placeholder="Jelaskan detail tugas ini..."
-                        class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">{{ old('deskripsi') }}</textarea>
+                        class="block w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">{{ old('deskripsi') }}</textarea>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Deadline</label>
                     <input type="date" name="deadline" value="{{ old('deadline') }}"
-                        class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                        class="block w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                     @error('deadline')
                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -42,8 +42,8 @@
                 <div class="mb-6">
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Tugaskan ke</label>
                     @if($members->isEmpty())
-                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-                            <p class="text-xs text-yellow-700">Belum ada anggota di kelompok ini. Minta anggota bergabung dulu.</p>
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                            <p class="text-xs text-amber-700">Belum ada anggota di kelompok ini.</p>
                         </div>
                     @else
                         <div class="border border-gray-300 rounded-lg p-3 space-y-2">
@@ -64,11 +64,11 @@
 
                 <div class="flex gap-3 border-t pt-5">
                     <button type="submit"
-                        class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg shadow transition duration-200">
+                        class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                         Tambah Tugas
                     </button>
                     <a href="{{ route('groups.show', $group) }}"
-                        class="flex-1 text-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-lg transition duration-200">
+                        class="flex-1 text-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl transition-colors duration-200">
                         Batal
                     </a>
                 </div>
